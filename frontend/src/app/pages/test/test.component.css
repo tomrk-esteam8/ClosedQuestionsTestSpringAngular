@@ -1,0 +1,11 @@
+.options {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.preview {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 12px 0;
+}

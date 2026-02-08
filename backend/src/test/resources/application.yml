@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  admin:
+    username: admin
+    passwordHash: 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+  session:
+    ttlMinutes: 120
+  storage:
+    imageDir: ./build/test-images
+  cors:
+    allowedOrigins:
+      - http://localhost:5173
+  mail:
+    enabled: false
+    from: no-reply@closed-questions.local

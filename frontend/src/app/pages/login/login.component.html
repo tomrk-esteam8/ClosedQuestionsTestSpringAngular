@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="shell">
+    <div class="header">
+      <div>
+        <div class="badge">Closed Questions</div>
+        <h1>Start the test session</h1>
+        <p class="muted">Use the test password provided by your teacher.</p>
+      </div>
+      <a class="badge" routerLink="/admin">Admin access</a>
+    </div>
+
+    <div class="card">
+      <div class="grid two">
+        <label>
+          Test password
+          <input
+            class="input"
+            [(ngModel)]="testPassword"
+            type="password"
+            data-testid="student-test-password"
+          />
+        </label>
+        <label>
+          Class or group
+          <input class="input" [(ngModel)]="className" data-testid="student-class-name" />
+        </label>
+        <label>
+          First name
+          <input class="input" [(ngModel)]="firstName" data-testid="student-first-name" />
+        </label>
+        <label>
+          Last name
+          <input class="input" [(ngModel)]="lastName" data-testid="student-last-name" />
+        </label>
+        <label>
+          Email (optional)
+          <input class="input" [(ngModel)]="email" type="email" data-testid="student-email" />
+        </label>
+      </div>
+      <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center">
+        <button class="btn" (click)="submit()" data-testid="student-start">Start test</button>
+        <span class="notice" *ngIf="error" data-testid="student-error">{{ error }}</span>
+      </div>
+    </div>
+  </div>
+</div>

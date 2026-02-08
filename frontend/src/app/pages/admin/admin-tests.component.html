@@ -1,0 +1,109 @@
+<div class="admin-page">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="badge">Admin</div>
+        <h1>Tests</h1>
+        <p class="muted">Manage tests and jump into details.</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" (click)="loadTests()">Refresh</button>
+        <button class="btn" type="button" (click)="openCreate()">Add test</button>
+      </div>
+    </header>
+
+    <div class="notice" *ngIf="error">{{ error }}</div>
+
+    <div class="test-grid" *ngIf="tests.length > 0; else emptyState">
+      <div class="test-card" *ngFor="let test of tests" (click)="goToDetails(test.id)">
+        <div class="title">{{ test.name }}</div>
+        <div class="meta">
+          <span>Pass code: {{ test.passCode }}</span>
+          <span>Email: {{ test.email }}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn secondary" type="button" (click)="openEdit(test, $event)">
+            Edit
+          </button>
+          <button class="btn secondary" type="button" (click)="openDelete(test, $event)">
+            Delete
+          </button>
+          <button class="btn ghost" type="button" (click)="openDetails(test, $event)">
+            Details
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        <h2>No tests yet</h2>
+        <p>Create your first test to start adding questions.</p>
+        <button class="btn" type="button" (click)="openCreate()">Add test</button>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isFormOpen" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ formMode === 'create' ? 'Add test' : 'Edit test' }}</h2>
+      <div class="form-errors" *ngIf="formErrorSummary.length > 0">
+        <p>Fix the following:</p>
+        <ul>
+          <li *ngFor="let item of formErrorSummary">{{ item }}</li>
+        </ul>
+      </div>
+      <form class="modal-form" (ngSubmit)="submitForm()">
+        <label>
+          Name
+          <input
+            class="input"
+            [class.invalid]="formErrors.name"
+            [(ngModel)]="form.name"
+            name="name"
+            required
+          />
+          <span class="field-error" *ngIf="formErrors.name">{{ formErrors.name }}</span>
+        </label>
+        <label>
+          Pass code
+          <input
+            class="input"
+            [class.invalid]="formErrors.passCode"
+            [(ngModel)]="form.passCode"
+            name="passCode"
+            required
+          />
+          <span class="field-error" *ngIf="formErrors.passCode">{{ formErrors.passCode }}</span>
+        </label>
+        <label>
+          Email
+          <input
+            class="input"
+            [class.invalid]="formErrors.email"
+            [(ngModel)]="form.email"
+            name="email"
+            type="email"
+            required
+          />
+          <span class="field-error" *ngIf="formErrors.email">{{ formErrors.email }}</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" (click)="closeForm()">Cancel</button>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isDeleteOpen" (click)="closeDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>Delete test</h2>
+      <p>Delete <strong>{{ deleteTarget?.name }}</strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" (click)="closeDelete()">Cancel</button>
+        <button class="btn danger" type="button" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,184 @@
+<div class="page">
+  <div class="shell">
+    <div class="header">
+      <div>
+        <div class="badge">Admin Console</div>
+        <h1>Manage tests and results</h1>
+      </div>
+      <button class="btn secondary" (click)="loadResults()">Refresh results</button>
+    </div>
+
+    <div class="notice" *ngIf="error">{{ error }}</div>
+
+    <div class="grid two" style="margin-top: 20px">
+      <div class="card">
+        <h2>Tests</h2>
+        <div class="grid" style="margin-top: 12px">
+          <div
+            class="notice"
+            *ngFor="let test of tests"
+            (click)="selectTest(test.id)"
+            [attr.data-testid]="'test-row-' + test.passCode"
+          >
+            <strong>{{ test.name }}</strong> ({{ test.passCode }})
+            <button
+              class="btn secondary"
+              style="margin-left: 12px"
+              (click)="deleteTest(test.id)"
+              [attr.data-testid]="'test-delete-' + test.passCode"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 18px">Create test</h3>
+        <div class="grid">
+          <input
+            class="input"
+            placeholder="Name"
+            [(ngModel)]="newTest.name"
+            data-testid="admin-create-test-name"
+          />
+          <input
+            class="input"
+            placeholder="Pass code"
+            [(ngModel)]="newTest.passCode"
+            data-testid="admin-create-test-passcode"
+          />
+          <input
+            class="input"
+            placeholder="Email"
+            [(ngModel)]="newTest.email"
+            data-testid="admin-create-test-email"
+          />
+          <button class="btn" (click)="createTest()" data-testid="admin-create-test-submit">
+            Add test
+          </button>
+        </div>
+
+        <h3 style="margin-top: 18px">Update selected test</h3>
+        <div class="grid">
+          <input
+            class="input"
+            placeholder="Name"
+            [(ngModel)]="editTest.name"
+            data-testid="admin-edit-test-name"
+          />
+          <input
+            class="input"
+            placeholder="Pass code"
+            [(ngModel)]="editTest.passCode"
+            data-testid="admin-edit-test-passcode"
+          />
+          <input
+            class="input"
+            placeholder="Email"
+            [(ngModel)]="editTest.email"
+            data-testid="admin-edit-test-email"
+          />
+          <button class="btn" (click)="updateTest()" data-testid="admin-edit-test-submit">
+            Update test
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Questions</h2>
+        <p *ngIf="!selectedTestId">Select a test to load questions.</p>
+        <div class="grid" *ngIf="selectedTestId">
+          <div class="notice" *ngFor="let question of questions">
+            <strong>{{ question.text }}</strong>
+            <button
+              class="btn secondary"
+              style="margin-left: 12px"
+              (click)="startEditQuestion(question)"
+            >
+              Edit
+            </button>
+            <button
+              class="btn secondary"
+              style="margin-left: 8px"
+              (click)="deleteQuestion(question.id)"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 18px">Create question</h3>
+        <div class="grid">
+          <input class="input" placeholder="Question text" [(ngModel)]="newQuestion.text" />
+          <label>
+            Correct count
+            <input class="input" type="number" min="1" [(ngModel)]="newQuestion.correctCount" />
+          </label>
+          <div *ngFor="let option of newQuestion.options; let i = index">
+            <input class="input" placeholder="Option {{ i + 1 }}" [(ngModel)]="option.text" />
+            <label> <input type="checkbox" [(ngModel)]="option.correct" /> correct </label>
+          </div>
+          <input type="file" (change)="onImageChange($event)" />
+          <button class="btn" (click)="createQuestion()">Add question</button>
+        </div>
+
+        <h3 style="margin-top: 18px">Update selected question</h3>
+        <div class="grid">
+          <input class="input" placeholder="Question text" [(ngModel)]="editQuestion.text" />
+          <label>
+            Correct count
+            <input class="input" type="number" min="1" [(ngModel)]="editQuestion.correctCount" />
+          </label>
+          <div *ngFor="let option of editQuestion.options; let i = index">
+            <input class="input" placeholder="Option {{ i + 1 }}" [(ngModel)]="option.text" />
+            <label> <input type="checkbox" [(ngModel)]="option.correct" /> correct </label>
+          </div>
+          <input type="file" (change)="onEditImageChange($event)" />
+          <button class="btn" (click)="updateQuestion()">Update question</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top: 20px">
+      <div class="card">
+        <h2>Results</h2>
+        <div class="grid">
+          <div class="notice" *ngFor="let result of results">
+            {{ result.studentName }} - {{ result.score }}/{{ result.maxScore }}
+            <button class="btn secondary" style="margin-left: 12px" (click)="viewResult(result.id)">
+              View
+            </button>
+            <button
+              class="btn secondary"
+              style="margin-left: 8px"
+              (click)="deleteResult(result.id)"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Result details</h2>
+        <div *ngIf="resultDetails; else emptyDetails">
+          <p>
+            <strong>{{ resultDetails?.studentName }}</strong> ({{ resultDetails?.className }})
+          </p>
+          <p>
+            Score: {{ resultDetails?.score }}/{{ resultDetails?.maxScore }} ({{
+              resultDetails?.percent
+            }}%)
+          </p>
+          <div class="grid">
+            <div class="notice" *ngFor="let item of resultDetails?.perQuestion">
+              Question {{ item.questionId }}: {{ item.scored }}/{{ item.maxScore }}
+            </div>
+          </div>
+        </div>
+        <ng-template #emptyDetails>
+          <p>No result selected.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

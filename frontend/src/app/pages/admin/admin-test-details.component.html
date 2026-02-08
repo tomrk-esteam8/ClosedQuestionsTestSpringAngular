@@ -1,0 +1,128 @@
+<div class="admin-page">
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="badge">Test details</div>
+        <h1>{{ test?.name }}</h1>
+        <p class="muted">Pass code: {{ test?.passCode }} · Email: {{ test?.email }}</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" (click)="backToTests()">Back</button>
+        <button class="btn" type="button" (click)="openCreate()">Add question</button>
+      </div>
+    </header>
+
+    <div class="notice" *ngIf="error">{{ error }}</div>
+
+    <div class="question-grid" *ngIf="questions.length > 0; else emptyState">
+      <div class="question-card" *ngFor="let question of questions">
+        <div class="title">{{ question.text }}</div>
+        <div class="meta">Correct options: {{ question.correctCount }}</div>
+        <img *ngIf="question.imageUrl" [src]="question.imageUrl" class="preview" />
+        <ul class="option-list">
+          <li *ngFor="let option of question.options">
+            {{ option.optionNumber }}. {{ option.text }}
+            <span *ngIf="option.correct" class="tag">correct</span>
+          </li>
+        </ul>
+        <div class="card-actions">
+          <button class="btn secondary" type="button" (click)="openEdit(question, $event)">
+            Edit
+          </button>
+          <button class="btn secondary" type="button" (click)="openDelete(question, $event)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        <h2>No questions yet</h2>
+        <p>Add a question to start building the test.</p>
+        <button class="btn" type="button" (click)="openCreate()">Add question</button>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isFormOpen" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ formMode === 'create' ? 'Add question' : 'Edit question' }}</h2>
+      <div class="form-errors" *ngIf="formErrorSummary.length > 0">
+        <p>Fix the following:</p>
+        <ul>
+          <li *ngFor="let item of formErrorSummary">{{ item }}</li>
+        </ul>
+      </div>
+      <form class="modal-form" (ngSubmit)="submitForm()">
+        <label>
+          Question text
+          <input
+            class="input"
+            [class.invalid]="formErrors.text"
+            [(ngModel)]="form.text"
+            name="text"
+            required
+          />
+          <span class="field-error" *ngIf="formErrors.text">{{ formErrors.text }}</span>
+        </label>
+        <label>
+          Correct count
+          <input
+            class="input"
+            type="number"
+            min="1"
+            [class.invalid]="formErrors.correctCount"
+            [(ngModel)]="form.correctCount"
+            name="correctCount"
+            required
+          />
+          <span class="field-error" *ngIf="formErrors.correctCount">
+            {{ formErrors.correctCount }}
+          </span>
+        </label>
+        <div class="option-grid">
+          <div class="option-row" *ngFor="let option of form.options; let i = index">
+            <input
+              class="input"
+              [class.invalid]="formErrors.options[i]"
+              placeholder="Option {{ i + 1 }}"
+              [(ngModel)]="option.text"
+              name="option-{{ i }}"
+              required
+            />
+            <span class="field-error" *ngIf="formErrors.options[i]">
+              {{ formErrors.options[i] }}
+            </span>
+            <label class="checkbox">
+              <input type="checkbox" [(ngModel)]="option.correct" name="option-correct-{{ i }}" />
+              correct
+            </label>
+          </div>
+        </div>
+        <span class="field-error" *ngIf="formErrors.correctOptions">
+          {{ formErrors.correctOptions }}
+        </span>
+        <label class="file">
+          Image (optional)
+          <input type="file" (change)="onImageChange($event)" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" (click)="closeForm()">Cancel</button>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isDeleteOpen" (click)="closeDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>Delete question</h2>
+      <p>Delete <strong>{{ deleteTarget?.text }}</strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" (click)="closeDelete()">Cancel</button>
+        <button class="btn danger" type="button" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

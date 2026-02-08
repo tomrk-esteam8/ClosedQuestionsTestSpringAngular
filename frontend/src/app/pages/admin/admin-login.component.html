@@ -1,0 +1,27 @@
+<div class="page">
+  <div class="shell">
+    <div class="card">
+      <div class="badge">Admin</div>
+      <h1>Sign in</h1>
+      <div class="grid two">
+        <label>
+          Username
+          <input class="input" [(ngModel)]="username" data-testid="admin-username" />
+        </label>
+        <label>
+          Password
+          <input
+            class="input"
+            type="password"
+            [(ngModel)]="password"
+            data-testid="admin-password"
+          />
+        </label>
+      </div>
+      <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center">
+        <button class="btn" (click)="submit()" data-testid="admin-login">Enter</button>
+        <span class="notice" *ngIf="error" data-testid="admin-login-error">{{ error }}</span>
+      </div>
+    </div>
+  </div>
+</div>

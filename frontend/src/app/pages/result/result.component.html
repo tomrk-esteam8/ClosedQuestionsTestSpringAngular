@@ -1,0 +1,31 @@
+<div class="page">
+  <div class="shell">
+    <div class="card">
+      <div *ngIf="session.getResult(); else noResult">
+        <h1 data-testid="result-title">Results</h1>
+        <p>
+          <span data-testid="result-score">
+            Score: {{ session.getResult()?.score }} / {{ session.getResult()?.maxScore }} ({{
+              session.getResult()?.percent
+            }}%)
+          </span>
+        </p>
+        <div class="grid" style="margin-top: 18px">
+          <div
+            class="notice"
+            *ngFor="let item of session.getResult()?.perQuestion; let index = index"
+          >
+            Q{{ index + 1 }}: {{ item.scored }} / {{ item.maxScore }}
+            <span *ngIf="item.warning"> - {{ item.warning }}</span>
+          </div>
+        </div>
+      </div>
+      <ng-template #noResult>
+        <p>No result available.</p>
+      </ng-template>
+      <button class="btn" style="margin-top: 18px" (click)="restart()" data-testid="result-restart">
+        Back to login
+      </button>
+    </div>
+  </div>
+</div>

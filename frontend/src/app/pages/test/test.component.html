@@ -1,0 +1,39 @@
+<div class="page">
+  <div class="shell">
+    <div class="header">
+      <div>
+        <div class="badge">Test in progress</div>
+        <h1>{{ session.getTestName() }}</h1>
+      </div>
+      <button class="btn secondary" (click)="submit()" data-testid="student-submit-test">
+        Submit test
+      </button>
+    </div>
+
+    <div class="notice" *ngIf="error">{{ error }}</div>
+
+    <div class="grid" style="margin-top: 20px">
+      <div
+        class="card"
+        *ngFor="let question of questions; let index = index"
+        [attr.data-testid]="'question-' + question.id"
+      >
+        <h3>Question {{ index + 1 }}</h3>
+        <p>{{ question.text }}</p>
+        <img *ngIf="question.imageUrl" [src]="question.imageUrl" class="preview" />
+        <div class="options">
+          <label *ngFor="let option of question.options">
+            <input
+              type="checkbox"
+              [checked]="isSelected(question.id, option.optionNumber)"
+              (change)="toggleOption(question.id, option.optionNumber)"
+              [attr.data-testid]="'question-' + question.id + '-option-' + option.optionNumber"
+            />
+            {{ option.text }}
+          </label>
+        </div>
+        <small>Correct options: {{ question.correctCount }}</small>
+      </div>
+    </div>
+  </div>
+</div>
